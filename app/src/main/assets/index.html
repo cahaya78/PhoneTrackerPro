@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Tracker Pro</title>
+<style>
+body {
+  background:#10131b;
+  color:white;
+  font-family:Arial;
+  padding:20px;
+}
+h1 {color:#3289ff}
+.card {
+  background:#1c2433;
+  padding:20px;
+  border-radius:15px;
+}
+input,button {
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:0;
+  border-radius:9px;
+  box-sizing:border-box;
+}
+button {
+  background:#3289ff;
+  color:white;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+<h1>PHONE TRACKER PRO</h1>
+<div class="card">
+<h3>Number Lookup</h3>
+<input id="phone" placeholder="+62xxxxxxxxxx">
+<button onclick="checkNumber()">CHECK NUMBER</button>
+<p id="result">Masukkan nomor telepon.</p>
+</div>
+<script>
+function checkNumber() {
+ const n = document.getElementById("phone").value.trim();
+ const r = document.getElementById("result");
+ if(!/^\+[1-9]\d{5,14}$/.test(n)){
+   r.textContent="Format nomor tidak valid.";
+   return;
+ }
+ r.textContent="Nomor valid secara format: "+n+
+ " | Lokasi GPS tidak tersedia dari nomor saja.";
+}
+</script>
+</body>
+</html>
